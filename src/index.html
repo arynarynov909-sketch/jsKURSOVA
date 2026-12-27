@@ -2,21 +2,118 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vanilla App Template</title>
+    <title>Your Energy</title>
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
-    <load src="./partials/header.html" icon-path="img/sprite.svg#logo" />
+    <header class="header">
+      <div class="container header-container">
+        <a href="./index.html" class="logo">YOUR ENERGY</a>
+        <nav class="nav">
+          <ul class="nav-list">
+            <li><a href="./index.html" class="nav-link active">Home</a></li>
+            <li><a href="./page-2.html" class="nav-link">Favorites</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
 
     <main>
-      <!-- Loads the specified .html file -->
-      <load src="./partials/vite-promo.html" />
-      <load src="./partials/badges.html" />
+      <section class="hero">
+        <div class="container">
+          <h1 class="hero-title">Get <span>Body</span> in shape, Stay healthy</h1>
+          <p class="hero-subtitle">Transform your physique and embrace a healthier lifestyle with our comprehensive fitness and nutrition support.</p>
+        </div>
+      </section>
+
+      <section class="exercises-section">
+        <div class="container">
+          <div class="quote-box" id="quote-box">
+            <p class="quote-text" id="quote-text">Loading quote of the day...</p>
+            <p class="quote-author" id="quote-author"></p>
+          </div>
+
+          <div class="controls-bar">
+            <h2 class="section-title" id="section-title">Exercises</h2>
+            <form class="search-form" id="search-form" hidden>
+              <input
+                type="text"
+                name="keyword"
+                class="search-input"
+                placeholder="Search"
+                autocomplete="off"
+              />
+              <button type="submit" class="search-btn">Search</button>
+            </form>
+            <div class="filter-tabs" id="filter-tabs">
+              <button type="button" class="filter-btn active" data-filter="Muscles">Muscles</button>
+              <button type="button" class="filter-btn" data-filter="Body parts">Body parts</button>
+              <button type="button" class="filter-btn" data-filter="Equipment">Equipment</button>
+            </div>
+          </div>
+
+          <button type="button" class="back-btn" id="back-btn" hidden>← Back to categories</button>
+          <ul class="cards-grid" id="cards-list"></ul>
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </section>
     </main>
 
-    <load src="./partials/footer.html" />
+    <footer class="footer">
+      <div class="container footer-container">
+        <div>
+          <a href="./index.html" class="logo footer-logo">YOUR ENERGY</a>
+          <p class="footer-slogan">Transforming your body shape with us</p>
+        </div>
+        <form class="subscribe-form" id="subscribe-form">
+          <label for="subscribe-email" class="subscribe-label">Subscribe and learn about new exercises!</label>
+          <div class="subscribe-row">
+            <input
+              id="subscribe-email"
+              type="email"
+              name="email"
+              placeholder="Email"
+              required
+            />
+            <button type="submit">Send</button>
+          </div>
+          <p class="form-message" id="subscribe-msg"></p>
+        </form>
+      </div>
+    </footer>
+
+    <!-- Модалка упражнения -->
+    <div class="backdrop" id="exercise-modal" hidden>
+      <div class="modal">
+        <button type="button" class="modal-close" id="close-exercise-modal">×</button>
+        <div id="exercise-modal-content"></div>
+      </div>
+    </div>
+
+    <!-- Модалка рейтинга -->
+    <div class="backdrop" id="rating-modal" hidden>
+      <div class="modal modal-small">
+        <button type="button" class="modal-close" id="close-rating-modal">×</button>
+        <h3>Give a rating</h3>
+        <form id="rating-form" class="rating-form">
+          <label>
+            Rating (1–5):
+            <input type="number" name="rate" min="1" max="5" step="1" value="5" required />
+          </label>
+          <label>
+            Email:
+            <input type="email" name="email" placeholder="example@mail.com" required />
+          </label>
+          <label>
+            Review:
+            <textarea name="review" rows="3" placeholder="Your comment"></textarea>
+          </label>
+          <button type="submit" class="btn-primary">Send</button>
+          <p class="form-message" id="rating-msg"></p>
+        </form>
+      </div>
+    </div>
 
     <script type="module" src="./main.js"></script>
   </body>
