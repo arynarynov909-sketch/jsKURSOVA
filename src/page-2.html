@@ -2,27 +2,47 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Page 2</title>
+    <title>Your Energy — Favorites</title>
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
-    <load
-      src="./partials/header.html"
-      icon-path="./img/sprite.svg#logo"
-      highlight-act="active"
-    />
+    <header class="header">
+      <div class="container header-container">
+        <a href="./index.html" class="logo">YOUR ENERGY</a>
+        <nav class="nav">
+          <ul class="nav-list">
+            <li><a href="./index.html" class="nav-link">Home</a></li>
+            <li><a href="./page-2.html" class="nav-link active">Favorites</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
 
     <main>
-      <div class="container">
-        <h1 class="main-title">
-          <span class="main-title-gradient">Welcome</span> to page 2
-        </h1>
-        <load src="./partials/back-link.html" />
-      </div>
+      <section class="exercises-section">
+        <div class="container">
+          <h1 class="section-title">Favorites</h1>
+          <div class="quote-box" id="quote-box">
+            <p class="quote-text" id="quote-text">Loading quote of the day...</p>
+            <p class="quote-author" id="quote-author"></p>
+          </div>
+          <p class="empty-state" id="favorites-empty" hidden>
+            It appears that you haven't added any exercises to your favorites yet. To get started, you can add exercises that you like to your favorites for easier access in the future.
+          </p>
+          <ul class="cards-grid" id="favorites-list"></ul>
+        </div>
+      </section>
     </main>
 
-    <load src="./partials/footer.html" />
+    <!-- Модалка упражнения -->
+    <div class="backdrop" id="exercise-modal" hidden>
+      <div class="modal">
+        <button type="button" class="modal-close" id="close-exercise-modal">×</button>
+        <div id="exercise-modal-content"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/favorites.js"></script>
   </body>
 </html>
