@@ -6,34 +6,17 @@ async function request(path, options = {}) {
     ...options,
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data.message || `Request failed (${res.status})`);
-  }
+  if (!res.ok) throw new Error(data.message || `Request failed (${res.status})`);
   return data;
 }
 
 export const getQuote = () => request('/quote');
-
-export const getFilters = (filter, page = 1, limit = 12) => {
-  const params = new URLSearchParams({ filter, page, limit });
-  return request(`/filters?${params}`);
-};
-
-export const getExercises = (paramsObj) => {
-  const params = new URLSearchParams(paramsObj);
-  return request(`/exercises?${params}`);
-};
-
+export const getFilters = (filter, page = 1, limit = 12) =>
+  request(`/filters?${new URLSearchParams({ filter, page, limit })}`);
+export const getExercises = (paramsObj) =>
+  request(`/exercises?${new URLSearchParams(paramsObj)}`);
 export const getExerciseById = (id) => request(`/exercises/${id}`);
-
 export const updateExerciseRating = (id, payload) =>
-  request(`/exercises/${id}/rating`, {
-    method: 'PATCH',
-    body: JSON.stringify(payload),
-  });
-
+  request(`/exercises/${id}/rating`, { method: 'PATCH', body: JSON.stringify(payload) });
 export const subscribeEmail = (email) =>
-  request('/subscription', {
-    method: 'POST',
-    body: JSON.stringify({ email }),
-  });
+  request('/subscription', { method: 'POST', body: JSON.stringify({ email }) });
